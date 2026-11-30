@@ -31,7 +31,9 @@ class PurlObject
     end
 
     def content
-      fetch(file_url)
+      return @content if defined?(@content)
+
+      @content = fetch(file_url)
     end
 
     def to_solr
