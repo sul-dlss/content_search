@@ -9,7 +9,7 @@ RSpec.describe IiifContentSearchResponse, type: :controller do
 
   subject(:response) { described_class.new(search, controller) }
 
-  let(:search) { instance_double(Search, id: 'x', highlights: highlights, num_found: 10, start: 0, rows: 10) }
+  let(:search) { instance_double(Search, id: 'x', q: 'y', highlights: highlights, num_found: 10, start: 0, rows: 10) }
   let(:highlights) do
     {
       'x/y/alto_with_coords' => ['<em>George☞639,129,79,243 Stirling’s☞633,426,84,300</em> Heritage☞632,789,84,291'],
@@ -177,11 +177,16 @@ thursday☞632,789,84,291']
                                                           last: ending_with('start=0'))
     end
 
+    it 'keeps the query in the pagination links' do
+      expect(response.as_json[:within]).to include first: 'http://test.host/x/search?q=y&start=0',
+                                                   last: 'http://test.host/x/search?q=y&start=0'
+    end
+
     context 'with a next page' do
-      let(:search) { instance_double(Search, id: 'x', highlights: highlights, num_found: 17, start: 0, rows: 10) }
+      let(:search) { instance_double(Search, id: 'x', q: 'y', highlights: highlights, num_found: 17, start: 0, rows: 10) }
 
       it 'has pagination context' do
-        expect(response.as_json).to include next: ending_with('start=10'),
+        expect(response.as_json).to include next: 'http://test.host/x/search?q=y&start=10',
                                             within: include('@type': 'sc:Layer',
                                                             first: ending_with('start=0'),
                                                             last: ending_with('start=10'))
@@ -189,14 +194,14 @@ thursday☞632,789,84,291']
     end
 
     context 'when the hits exactly fill the last page' do
-      let(:search) { instance_double(Search, id: 'x', highlights: highlights, num_found: 20, start: 0, rows: 10) }
+      let(:search) { instance_double(Search, id: 'x', q: 'y', highlights: highlights, num_found: 20, start: 0, rows: 10) }
 
       it 'links to the last page with results' do
         expect(response.as_json).to include within: include(last: ending_with('start=10'))
       end
 
       context 'when on the last page' do
-        let(:search) { instance_double(Search, id: 'x', highlights: highlights, num_found: 20, start: 10, rows: 10) }
+        let(:search) { instance_double(Search, id: 'x', q: 'y', highlights: highlights, num_found: 20, start: 10, rows: 10) }
 
         it 'has no next page' do
           expect(response.as_json).not_to have_key(:next)
@@ -205,7 +210,7 @@ thursday☞632,789,84,291']
     end
 
     context 'with a start offset' do
-      let(:search) { instance_double(Search, id: 'x', highlights: highlights, num_found: 17, start: 10, rows: 10) }
+      let(:search) { instance_double(Search, id: 'x', q: 'y', highlights: highlights, num_found: 17, start: 10, rows: 10) }
 
       it 'has pagination context' do
         expect(response.as_json).to include within: include('@type': 'sc:Layer',
