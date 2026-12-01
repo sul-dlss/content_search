@@ -12,6 +12,7 @@ Content Search will index an item when someone runs a search in sul-embed/Mirado
 
 1. Ruby (2.3.0 or greater)
 2. [bundler](http://bundler.io/) gem
+3. [Docker](https://www.docker.com/) (for Solr)
 
 ## Installation
 
@@ -52,7 +53,15 @@ The RuboCop style enforcement can be run without running the tests
 
 ## Running Solr
 
-In a new terminal window:
+Start Solr with Docker Compose:
+
+```bash
+$ docker compose up
+```
+
+Solr is available at http://localhost:8983/solr/content_search. Set `SOLR_PORT` to publish it on a different port.
+
+`bundle exec rake` starts and stops the Solr container automatically. If Docker Compose isn't available, it falls back to `solr_wrapper`, which you can also run directly:
 
 ```bash
 $ bundle exec solr_wrapper
