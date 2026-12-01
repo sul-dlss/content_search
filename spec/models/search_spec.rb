@@ -31,6 +31,7 @@ RSpec.describe Search do
       client = instance_double(RSolr::Client, get: { 'response' => { 'numFound' => 0 }, 'highlighting' => {} })
       allow(described_class).to receive(:client).and_return(client)
       allow(IndexFullTextContentJob).to receive(:perform_now)
+      allow(PurlObject).to receive(:new).with('x').and_return(instance_double(PurlObject, published: '2021-05-26T23:52:08.000+00:00'))
       search.highlights
       expect(IndexFullTextContentJob).to have_received(:perform_now).with('x', commit: true)
     end

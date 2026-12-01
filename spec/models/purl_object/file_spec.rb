@@ -3,14 +3,13 @@
 require 'rails_helper'
 
 RSpec.describe PurlObject::File do
-  subject(:purl_file) { described_class.new('somedruid', file_xml_fragment) }
+  subject(:purl_file) { described_class.new('somedruid', file_json, resource_id: 'cocina-fileSet-somedruid-1') }
 
-  let(:file_xml_fragment) { Nokogiri::XML.parse(xml).root }
-  let(:xml) { '<file id="92280263.xml" mimetype="application/xml" size="46424"></file>' }
+  let(:file_json) { { 'filename' => '92280263.xml', 'hasMimeType' => 'application/xml', 'size' => 46_424 } }
 
   describe '#file_url' do
     context 'with a file with a space' do
-      let(:xml) { '<file id="Read Me" mimetype="application/xml" size="46424"></file>' }
+      let(:file_json) { { 'filename' => 'Read Me', 'hasMimeType' => 'application/xml', 'size' => 46_424 } }
 
       it 'URI escapes the file name' do
         expect(purl_file.file_url).to eq 'https://stacks.stanford.edu/file/somedruid/Read+Me'
@@ -29,7 +28,7 @@ RSpec.describe PurlObject::File do
     end
 
     it 'fetches the content only once' do
-      expect(purl_file.to_solr).to include(id: 'somedruid//92280263.xml', filename: '92280263.xml')
+      expect(purl_file.to_solr).to include(id: 'somedruid/cocina-fileSet-somedruid-1/92280263.xml', filename: '92280263.xml')
       expect(client).to have_received(:get).once
     end
   end
