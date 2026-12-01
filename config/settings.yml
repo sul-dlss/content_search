@@ -16,9 +16,6 @@ solr:
   highlight_path: 'select'
   highlight_params:
     fl: 'id'
-  suggest_path: 'suggest'
-  suggest_params:
-    'suggest.count': 1000
 
 kafka:
   topic: testing_topic # Can be purl_fetcher_stage or purl_fetcher_prod

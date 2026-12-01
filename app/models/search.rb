@@ -44,24 +44,6 @@ class Search
     end
   end
 
-  def suggest_response
-    @suggest_response ||= begin
-      response = suggest_request
-      response = suggest_request(rebuild: true) if response.nil? || (response['suggest']&.values&.dig(0, q, 'numFound') || 0)&.zero?
-
-      response.tap { bookkeep! }
-    end
-  end
-
-  def suggest_request(rebuild: false)
-    rebuild_suggester if rebuild
-    get(Settings.solr.suggest_path, params: suggest_request_params)
-  rescue RSolr::Error::Http => e
-    raise(e) unless e&.response&.dig(:body)&.include?('suggester was not built')
-
-    nil
-  end
-
   def get(url, params:)
     p = params.reverse_merge(q: q)
     benchmark "Fetching Search#get(#{url}, params: #{p})", level: :debug do
@@ -84,26 +66,12 @@ class Search
     end
   end
 
-  def rebuild_suggester
-    reindex_document
-
-    with_lock "indexing_lock_suggester_#{id}" do |locked_on_first_try|
-      BuildSuggestJob.perform_now if locked_on_first_try
-    end
-  end
-
   def highlight_request_params
     Settings.solr.highlight_params.to_h.merge(
       fq: ["druid:#{id}"],
       rows: rows,
       start: start,
       'hl.tag.ellipsis' => ' ' # Gives the after block in missing cases
-    )
-  end
-
-  def suggest_request_params
-    Settings.solr.suggest_params.to_h.merge(
-      'suggest.cfq' => id
     )
   end
 
