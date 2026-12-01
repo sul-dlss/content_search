@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
-require 'spec_helper'
-require 'hocr_payload_delimited_transformer'
+require 'rails_helper'
 
 RSpec.describe HocrPayloadDelimitedTransformer do
   context 'with a hOCR document' do

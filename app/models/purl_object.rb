@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 require 'http'
-require 'full_text_indexer'
-require 'purl_object/file'
 require 'parallel'
 
 # Wrapper for objects in PURL

@@ -1,9 +1,5 @@
 # frozen_string_literal: true
 
-require 'alto_payload_delimited_transformer'
-require 'hocr_payload_delimited_transformer'
-require 'plain_text_payload_delimited_transformer'
-
 require 'active_support/core_ext/module/delegation'
 # Index full text documents for full-text hit highlighting
 class FullTextIndexer
