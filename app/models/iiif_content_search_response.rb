@@ -61,17 +61,18 @@ class IiifContentSearchResponse
   end
 
   def last_page_url
-    start = 0 if search.num_found <= search.rows
-    start ||= last_page
-    controller.iiif_content_search_url(id: search.id, start: start)
+    controller.iiif_content_search_url(id: search.id, start: last_page)
   end
 
+  # The start offset of the last page that has results
   def last_page
-    search.num_found - (search.num_found % search.rows)
+    return 0 if search.num_found <= search.rows
+
+    ((search.num_found - 1) / search.rows) * search.rows
   end
 
   def next_page?
-    search.num_found >= (search.start + search.rows)
+    search.num_found > (search.start + search.rows)
   end
 
   def ignored_params
