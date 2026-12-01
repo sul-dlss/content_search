@@ -2,11 +2,11 @@
 
 # Basic lock manager
 module Locking
-  def with_lock(id, &block)
+  def with_lock(id, &)
     if Rails.application.config.active_job.queue_adapter == :sidekiq
-      with_redlock(id, &block)
+      with_redlock(id, &)
     else
-      with_simple_lock(id, &block)
+      with_simple_lock(id, &)
     end
   end
 

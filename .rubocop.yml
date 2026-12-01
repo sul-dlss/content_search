@@ -8,7 +8,7 @@ require:
   - rubocop-factory_bot
 
 AllCops:
-  TargetRubyVersion: 3.0
+  TargetRubyVersion: 4.0
   DisplayCopNames: true
   Exclude:
     - 'bin/**/*'
