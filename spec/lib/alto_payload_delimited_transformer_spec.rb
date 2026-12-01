@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
-require 'spec_helper'
-require 'alto_payload_delimited_transformer'
+require 'rails_helper'
 
 RSpec.describe AltoPayloadDelimitedTransformer do
   context 'with an ALTO v2 document' do

@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-require 'spec_helper'
-require 'full_text_indexer'
-require 'purl_object'
+require 'rails_helper'
 
 RSpec.describe FullTextIndexer do
   subject(:indexer) { described_class.new(file) }
