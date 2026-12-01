@@ -20,12 +20,9 @@ end
 task(:default).clear
 task default: %i[rubocop ci]
 
+desc 'Execute the test build that runs in CI'
 task ci: [:environment] do
-  SolrWrapper.wrap(port: '8983') do |solr|
-    solr.with_collection(name: 'content_search',
-                         dir: File.join(__dir__, 'solr', 'config')) do
-      # run the tests
-      Rake::Task['spec'].invoke
-    end
+  with_solr do
+    Rake::Task['spec'].invoke
   end
 end
