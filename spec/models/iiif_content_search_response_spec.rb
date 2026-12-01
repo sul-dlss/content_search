@@ -188,6 +188,22 @@ thursday☞632,789,84,291']
       end
     end
 
+    context 'when the hits exactly fill the last page' do
+      let(:search) { instance_double(Search, id: 'x', highlights: highlights, num_found: 20, start: 0, rows: 10) }
+
+      it 'links to the last page with results' do
+        expect(response.as_json).to include within: include(last: ending_with('start=10'))
+      end
+
+      context 'when on the last page' do
+        let(:search) { instance_double(Search, id: 'x', highlights: highlights, num_found: 20, start: 10, rows: 10) }
+
+        it 'has no next page' do
+          expect(response.as_json).not_to have_key(:next)
+        end
+      end
+    end
+
     context 'with a start offset' do
       let(:search) { instance_double(Search, id: 'x', highlights: highlights, num_found: 17, start: 10, rows: 10) }
 
