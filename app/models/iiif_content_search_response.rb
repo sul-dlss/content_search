@@ -53,15 +53,19 @@ class IiifContentSearchResponse
   end
 
   def first_page_url
-    controller.iiif_content_search_url(id: search.id, start: 0)
+    page_url(0)
   end
 
   def next_page_url
-    controller.iiif_content_search_url(id: search.id, start: search.start + search.rows)
+    page_url(search.start + search.rows)
   end
 
   def last_page_url
-    controller.iiif_content_search_url(id: search.id, start: last_page)
+    page_url(last_page)
+  end
+
+  def page_url(start)
+    controller.iiif_content_search_url(id: search.id, q: search.q, start: start)
   end
 
   # The start offset of the last page that has results

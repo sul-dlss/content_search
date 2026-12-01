@@ -5,6 +5,7 @@ require 'rails_helper'
 RSpec.describe 'Search' do
   let(:search) do
     instance_double(Search, id: 'x',
+                            q: 'y',
                             num_found: 10,
                             rows: 10,
                             start: 0,
