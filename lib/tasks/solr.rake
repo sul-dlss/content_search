@@ -3,8 +3,8 @@
 require 'net/http'
 
 # Run Solr with docker compose when it's available, otherwise with solr_wrapper.
-def with_solr(&block)
-  return with_solr_wrapper(&block) unless system('docker compose version', out: File::NULL, err: File::NULL)
+def with_solr(&)
+  return with_solr_wrapper(&) unless system('docker compose version', out: File::NULL, err: File::NULL)
 
   begin
     puts 'Starting Solr'
@@ -17,11 +17,11 @@ def with_solr(&block)
   end
 end
 
-def with_solr_wrapper(&block)
+def with_solr_wrapper(&)
   require 'solr_wrapper'
 
   SolrWrapper.wrap do |solr|
-    solr.with_collection(name: 'content_search', dir: File.expand_path('../../solr/config', __dir__), &block)
+    solr.with_collection(name: 'content_search', dir: File.expand_path('../../solr/config', __dir__), &)
   end
 end
 
