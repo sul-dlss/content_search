@@ -1,5 +1,4 @@
-[![Code Climate](https://codeclimate.com/github/sul-dlss/content_search/badges/gpa.svg)](https://codeclimate.com/github/sul-dlss/content_search)
-[![Code Climate Test Coverage](https://codeclimate.com/github/sul-dlss/content_search/badges/coverage.svg)](https://codeclimate.com/github/sul-dlss/content_search/coverage)
+[![CI](https://github.com/sul-dlss/content_search/actions/workflows/ruby.yml/badge.svg)](https://github.com/sul-dlss/content_search/actions/workflows/ruby.yml)
 [![GitHub version](https://badge.fury.io/gh/sul-dlss%2Fcontent_search.svg)](https://badge.fury.io/gh/sul-dlss%2Fcontent_search)
 
 # Content Search
