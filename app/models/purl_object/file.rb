@@ -3,27 +3,27 @@
 class PurlObject
   # File object within a PURL document
   class File
-    attr_reader :druid, :file_xml_fragment
+    attr_reader :druid, :resource_id
 
     def self.client
       Thread.current[:client] ||= HTTP.persistent(Settings.stacks.host)
     end
 
-    def initialize(druid, file_xml_fragment)
+    # @param [String] druid
+    # @param [Hash] file_json a file from the public Cocina JSON
+    # @param [String] resource_id the IIIF canvas identifier for the file's file set
+    def initialize(druid, file_json, resource_id:)
       @druid = druid
-      @file_xml_fragment = file_xml_fragment
-    end
-
-    def resource_id
-      file_xml_fragment.xpath('..').first.attr('id')
+      @file_json = file_json
+      @resource_id = resource_id
     end
 
     def filename
-      file_xml_fragment.attr('id')
+      file_json['filename']
     end
 
     def mimetype
-      file_xml_fragment.attr('mimetype')
+      file_json['hasMimeType']
     end
 
     def file_url
@@ -47,6 +47,8 @@ class PurlObject
     end
 
     private
+
+    attr_reader :file_json
 
     def fetch(url)
       response = PurlObject::File.client.get(url)
