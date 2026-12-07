@@ -59,8 +59,8 @@ class Search
   end
 
   def reindex_document
-    with_lock("indexing_lock_#{id.parameterize}") do |locked_on_first_try|
-      next if !locked_on_first_try || any_results_for_document?
+    with_lock("indexing_lock_#{id.parameterize}") do
+      next if any_results_for_document?
 
       IndexFullTextContentJob.perform_now(id, commit: true)
     end
